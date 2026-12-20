@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أطنخ | باكالوريا 2027</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#0b1220;
+ color:#f1f5f9;
+}
+header{
+ padding:25px 7%;
+ background:linear-gradient(120deg,#101d35,#173b43);
+ border-bottom:1px solid #263c50;
+}
+.logo{font-size:27px;font-weight:bold;color:#43dfb0}
+header p{color:#b8c8d5}
+.container{max-width:1100px;margin:auto;padding:25px 18px}
+.hero{
+ padding:28px;
+ background:linear-gradient(135deg,#173c42,#172b48);
+ border-radius:18px;
+ margin-bottom:25px;
+}
+.hero h1{font-size:27px}
+.hero span{color:#48e0ad}
+.search{
+ width:100%;padding:15px;border-radius:10px;
+ border:1px solid #34465c;background:#111d30;
+ color:white;font-size:16px;margin:18px 0;
+}
+h2{font-size:21px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:13px;
+}
+.subject{
+ background:#172438;border:1px solid #293c54;
+ border-radius:14px;padding:20px 12px;
+ text-align:center;cursor:pointer;
+ transition:.2s;
+}
+.subject:hover{transform:translateY(-4px);border-color:#43dfb0}
+.subject .emoji{font-size:29px}
+.subject h3{font-size:16px}
+.subject p{font-size:12px;color:#9fb0c3}
+button{
+ cursor:pointer;border:0;border-radius:9px;
+ padding:12px 17px;background:#36c99b;
+ color:#092019;font-weight:bold;
+}
+.back{background:#273b51;color:white;margin-bottom:18px}
+.panel{
+ background:#172438;border:1px solid #2c4059;
+ border-radius:15px;padding:22px;margin-top:15px;
+}
+.options{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}
+.options button{background:#263c54;color:white}
+.options button.active{background:#36c99b;color:#08251c}
+.content{
+ background:#101c2d;padding:20px;
+ border-radius:12px;line-height:2;
+ color:#d7e4ee;white-space:pre-line;
+}
+footer{text-align:center;padding:35px;color:#8495a9}
+a{color:#48dfb0}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">✦ أطنخ 2027</div>
+ <p>منصتك للاستعداد للامتحان الوطني المغربي</p>
+</header>
+
+<main class="container">
+
+<section class="hero">
+ <h1>طريقك نحو <span>15/20 وأكثر</span></h1>
+ <p>كل المواد، كل الدروس، وكل ما تحتاجه لاجتياز البكالوريا.</p>
+ <strong>عملية أطنخ 2027 بدأت.</strong>
+</section>
+
+<input class="search" id="search"
+placeholder="🔍 ابحث عن مادة..." oninput="searchSubjects()">
+
+<section id="home">
+ <h2>📚 اختر المادة التي تريد مراجعتها</h2>
+ <div class="grid" id="subjects"></div>
+</section>
+
+<section id="details" style="display:none">
+ <button class="back" onclick="goHome()">← العودة إلى المواد</button>
+ <div class="panel">
+  <h1 id="subjectName"></h1>
+  <p id="subjectDescription"></p>
+  <div class="options" id="options"></div>
+  <div class="content" id="content"></div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ أطنخ 2027 © | المعرفة طريق النجاح
+</footer>
+
+<script>
+
+const subjects=[
+{
+ id:"philo",name:"الفلسفة",icon:"🧠",
+ desc:"الاستعداد للامتحان الوطني في مادة الفلسفة",
+ sections:[
+ ["الإطار المرجعي","الإطار المرجعي الرسمي للفلسفة:\n\n1. المجزوءات المقررة.\n2. المفاهيم والإشكالات الفلسفية.\n3. تحليل النص الفلسفي.\n4. مناقشة الأطروحات.\n5. تركيب ومناقشة القضايا.\n\nيجب إضافة الوثيقة الرسمية الخاصة بدورة 2027 للتحقق من التفاصيل."],
+ ["ملخصات الدروس","المجزوءات الأساسية:\n\n• الوضع البشري.\n• المعرفة.\n• السياسة.\n• الأخلاق.\n\nاختر كل مجزوءة للوصول إلى مفاهيمها ومحاورها والفلاسفة المرتبطين بها."],
+ ["المنهجية","منهجية تحليل النص:\n\n1. المقدمة وطرح الإشكال.\n2. تحديد الأطروحة.\n3. تحليل المفاهيم والحجج.\n4. المناقشة.\n5. التركيب والخاتمة."],
+ ["الامتحانات","نماذج الامتحانات الوطنية السابقة مع التصحيح."]
+ ]
+},
+{
+ id:"english",name:"اللغة الإنجليزية",icon:"🇬🇧",
+ desc:"English National Exam Preparation",
+ sections:[
+ ["الإطار المرجعي","English Exam Reference:\n\n• Reading comprehension.\n• Language functions.\n• Grammar and vocabulary.\n• Writing.\n\nOfficial 2027 framework should be added here."],
+ ["Lessons","Grammar, vocabulary, communication and writing lessons."],
+ ["Writing","Paragraphs, emails, articles and essays."],
+ ["Exams","Previous national examinations and corrections."]
+ ]
+},
+{
+ id:"math",name:"الرياضيات",icon:"📐",
+ desc:"مراجعة الرياضيات لمسلك العلوم الفيزيائية",
+ sections:[
+ ["الإطار المرجعي","محاور المراجعة:\n\n• Analyse.\n• Suites numériques.\n• Fonctions.\n• Dérivation.\n• Intégration.\n• Probabilités.\n\nيجب مطابقة التفاصيل مع الإطار الرسمي."],
+ ["الدروس","ملخصات القواعد والنظريات والعلاقات الرياضية."],
+ ["التمارين","تمارين متدرجة مع حلول مفصلة."],
+ ["الامتحانات","امتحانات وطنية وتصحيحات."]
+ ]
+},
+{
+ id:"physics",name:"الفيزياء والكيمياء",icon:"⚛️",
+ desc:"Physique et Chimie - Sciences Physiques",
+ sections:[
+ ["الإطار المرجعي","محاور المراجعة:\n\n• Ondes.\n• Transformations nucléaires.\n• Électricité.\n• Mécanique.\n• Transformations chimiques.\n• Équilibre chimique.\n\nتتم إضافة الكفايات الرسمية لكل محور."],
+ ["الفيزياء","الدروس والقوانين والتطبيقات الفيزيائية."],
+ ["الكيمياء","التفاعلات الكيميائية والتوازن والحسابات."],
+ ["الامتحانات","امتحانات وطنية مصححة."]
+ ]
+},
+{
+ id:"svt",name:"علوم الحياة والأرض",icon:"🧬",
+ desc:"Sciences de la Vie et de la Terre",
+ sections:[
+ ["الإطار المرجعي","المحاور المقررة والكفايات العلمية المطلوبة في الامتحان."],
+ ["الدروس","ملخصات الوراثة والمناعة وباقي محاور المقرر."],
+ ["المنهجية","تحليل الوثائق العلمية واستثمار المعطيات وإنجاز الاستنتاجات."],
+ ["الامتحانات","نماذج وطنية مع التصحيح."]
+ ]
+},
+{
+ id:"arabic",name:"اللغة العربية",icon:"📖",
+ desc:"مراجعة اللغة العربية",
+ sections:[
+ ["الإطار المرجعي","مكونات الاختبار والكفايات المطلوبة."],
+ ["الدروس","المؤلفات والنصوص والمفاهيم."],
+ ["المنهجية","منهجية تحليل النص والإنشاء."],
+ ["الامتحانات","نماذج وطنية."]
+ ]
+}
+];
+
+let current=null;
+
+function renderSubjects(list=subjects){
+ const area=document.getElementById("subjects");
+ area.innerHTML="";
+ list.forEach(s=>{
+  const card=document.createElement("div");
+  card.className="subject";
+  card.innerHTML=`<div class="emoji">${s.icon}</div>
+  <h3>${s.name}</h3><p>اضغط للدخول ←</p>`;
+  card.onclick=()=>openSubject(s.id);
+  area.appendChild(card);
+ });
+}
+
+function searchSubjects(){
+ const q=document.getElementById("search").value.trim();
+ renderSubjects(subjects.filter(s=>s.name.includes(q)));
+}
+
+function openSubject(id){
+ current=subjects.find(s=>s.id===id);
+ document.getElementById("home").style.display="none";
+ document.getElementById("details").style.display="block";
+ document.getElementById("subjectName").textContent=
+ current.icon+" "+current.name;
+ document.getElementById("subjectDescription").textContent=current.desc;
+
+ const buttons=document.getElementById("options");
+ buttons.innerHTML="";
+
+ current.sections.forEach((section,i)=>{
+  const b=document.createElement("button");
+  b.textContent=section[0];
+  b.onclick=()=>showSection(i);
+  buttons.appendChild(b);
+ });
+
+ showSection(0);
+}
+
+function showSection(i){
+ const section=current.sections[i];
+ document.getElementById("content").textContent=
+ section[1];
+
+ document.querySelectorAll(".options button").forEach((b,j)=>{
+  b.classList.toggle("active",j===i);
+ });
+}
+
+function goHome(){
+ document.getElementById("details").style.display="none";
+ document.getElementById("home").style.display="block";
+}
+
+renderSubjects();
+
+</script>
+</body>
+</html>
+اطنخ
